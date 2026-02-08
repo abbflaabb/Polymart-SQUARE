@@ -1,0 +1,5 @@
+{
+  "name": "Polymart Square Image Generator",
+  "description": "A professional tool to convert rectangular game assets into square format using Gemini AI outpainting, perfect for Polymart and other marketplaces.",
+  "requestFramePermissions": []
+}
