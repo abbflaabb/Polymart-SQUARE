@@ -104,40 +104,54 @@ const App: React.FC = () => {
               )}
             </div>
           </section>
-
-          {/* Result Section */}
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col min-h-[400px] shadow-xl">
-            <h2 className="text-xl font-bold mb-4 text-blue-400 flex items-center gap-2">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Final Result (1:1)
-            </h2>
-            <div className="flex-grow flex items-center justify-center bg-slate-800/50 rounded-xl overflow-hidden border border-slate-700 relative">
-              {imageState.processedUrl ? (
-                <img src={imageState.processedUrl} className="max-w-full shadow-2xl animate-in zoom-in-95 duration-300" alt="Result" />
-              ) : (
-                <div className="text-center p-10">
-                  <svg className="w-16 h-16 mx-auto mb-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                  </svg>
-                  <p className="text-slate-600 text-sm">Your square icon will appear here after processing.</p>
-                </div>
-              )}
-            </div>
-            {imageState.processedUrl && (
-              <a 
-                href={imageState.processedUrl} 
-                download="polymart-icon.png" 
-                className="mt-6 w-full py-4 bg-slate-100 text-slate-950 rounded-xl font-bold text-center hover:bg-white transition-colors flex items-center justify-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                Download PNG
-              </a>
-            )}
-          </section>
+{
+         
+         
+         /* Result Section */}
+<section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col shadow-xl">
+  <h2 className="text-xl font-bold mb-4 text-blue-400 flex items-center gap-2">
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Final Result (1:1)
+  </h2>
+  
+  {imageState.processedUrl ? (
+    <>
+      <div className="flex items-center justify-center bg-slate-800/50 rounded-xl border border-slate-700 p-6 mb-6">
+        <img 
+          src={imageState.processedUrl} 
+          className="w-full h-auto rounded-lg shadow-2xl animate-in zoom-in-95 duration-300" 
+          alt="Result"
+          style={{ 
+            maxWidth: '100%',
+            minHeight: '300px',
+            objectFit: 'contain'
+          }}
+        />
+      </div>
+      <a 
+        href={imageState.processedUrl} 
+        download="polymart-icon.png" 
+        className="w-full py-4 bg-slate-100 text-slate-950 rounded-xl font-bold text-center hover:bg-white transition-colors flex items-center justify-center gap-2"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        Download PNG
+      </a>
+    </>
+  ) : (
+    <div className="flex-grow flex items-center justify-center bg-slate-800/50 rounded-xl border border-slate-700 min-h-[400px]">
+      <div className="text-center p-10">
+        <svg className="w-16 h-16 mx-auto mb-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
+        </svg>
+        <p className="text-slate-600 text-sm">Your square icon will appear here after processing.</p>
+      </div>
+    </div>
+  )}
+</section>
         </div>
       </main>
 

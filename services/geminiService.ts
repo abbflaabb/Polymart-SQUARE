@@ -1,45 +1,33 @@
-
-import { GoogleGenAI } from "@google/genai";
-
-const API_KEY = process.env.API_KEY || 'AIzaSyCNISpimncC1zgDzMhd6EA4NyLkX_L-ewE';
-
-/**
- * Image Processing Service
- * Uses gemini-2.5-flash-image for high-quality outpainting.
- */
-export const makeImageSquare = async (base64Image: string, mimeType: string): Promise<string> => {
-  if (!API_KEY) throw new Error("API Key is missing.");
-  const ai = new GoogleGenAI({ apiKey: API_KEY });
-  
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash-image',
-    contents: {
-      parts: [
-        {
-          inlineData: {
-            data: base64Image.split(',')[1],
-            mimeType: mimeType,
-          },
-        },
-        {
-          text: "Convert this image into a square 1:1 aspect ratio by outpainting the background. Do not crop or stretch the central text or the main subject. Extend the environment naturally (e.g., Minecraft sky/terrain) to make it a perfect square suitable for a Polymart icon.",
-        },
-      ],
-    },
-    config: {
-      imageConfig: { aspectRatio: "1:1" }
-    }
+export const makeImageSquare = async (
+  base64Image: string, 
+  mimeType: string = 'image/png'
+): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    
+    img.onload = () => {
+      const size = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return reject(new Error('Canvas not supported'));
+      
+      // ✅ ملء المربع بالكامل (قد يقص جزء من الصورة)
+      const scale = Math.max(size / img.width, size / img.height);
+      const scaledWidth = img.width * scale;
+      const scaledHeight = img.height * scale;
+      const x = (size - scaledWidth) / 2;
+      const y = (size - scaledHeight) / 2;
+      
+      ctx.drawImage(img, x, y, scaledWidth, scaledHeight);
+      
+      resolve(canvas.toDataURL('image/png', 1.0));
+    };
+    
+    img.onerror = () => reject(new Error('Failed to load image'));
+    img.crossOrigin = 'anonymous';
+    img.src = base64Image;
   });
-
-  let imageUrl: string | null = null;
-  if (response.candidates && response.candidates[0].content.parts) {
-    for (const part of response.candidates[0].content.parts) {
-      if (part.inlineData) {
-        imageUrl = `data:image/png;base64,${part.inlineData.data}`;
-        break;
-      }
-    }
-  }
-  if (!imageUrl) throw new Error("Failed to generate image.");
-  return imageUrl;
 };
