@@ -1,7 +1,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const API_KEY = process.env.API_KEY || '';
+const API_KEY = process.env.API_KEY || 'AIzaSyCNISpimncC1zgDzMhd6EA4NyLkX_L-ewE';
 
 /**
  * Image Processing Service
